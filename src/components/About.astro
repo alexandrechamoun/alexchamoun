@@ -1,0 +1,36 @@
+---
+import { about } from '../data/site';
+---
+<section id="about" class="chapter" data-section data-label="About">
+  <span class="cp" data-checkpoint aria-hidden="true">A2</span>
+  <header class="chapter-head" data-reveal>
+    <p class="kicker mono">A2 · about</p>
+    <h2 class="t-chapter display">Who’s on <em>the decks.</em></h2>
+  </header>
+  <div class="grid-2 top">
+    <div class="prose" data-reveal>
+      <p class="lede">{about.lede}</p>
+      <p>{about.body}</p>
+    </div>
+    <dl class="dims">
+      {about.dims.map((d, i) => (
+        <div class="dim" data-reveal style={`--d:${i * 50}ms`}>
+          <dt>{d.t}</dt>
+          <dd>{d.d}{d.more && <a class="arrow-link jump more mono" href="#sets">Between sets</a>}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <div class="history" data-reveal>
+    <p class="history-head mono">The tracklist</p>
+    <ol>
+      {about.history.map((h) => (
+        <li>
+          <span class="org">{h.org}</span>
+          <span class="role">{h.role}<small>{h.note}</small></span>
+          <span class="when mono">{h.when}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

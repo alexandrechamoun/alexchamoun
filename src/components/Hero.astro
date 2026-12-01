@@ -1,0 +1,46 @@
+---
+import { site } from '../data/site';
+// Groove radii for the record.
+const grooves = Array.from({ length: 26 }, (_, i) => 58 + i * 3.1);
+---
+<section id="start" class="hero" data-section data-label="Start">
+  <canvas class="groove" data-groove aria-hidden="true"></canvas>
+  <div class="inner">
+    <div class="mark">
+      <svg class="record" data-record viewBox="0 0 300 300" role="img" aria-label="A vinyl record. Drag it to scratch.">
+        <g class="platter" data-platter>
+          <circle cx="150" cy="150" r="142" fill="var(--ice-2)" stroke="var(--ink-2)" stroke-width="1.2" />
+          {grooves.map((r) => <circle cx="150" cy="150" r={r} fill="none" stroke="var(--ink-2)" stroke-width=".5" opacity=".38" />)}
+          <path d="M150 10 A140 140 0 0 1 289 140" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".18" />
+          <circle cx="150" cy="150" r="46" fill="var(--goal)" />
+          <circle cx="150" cy="150" r="38" fill="none" stroke="var(--ice)" stroke-width=".6" opacity=".6" />
+          <text x="150" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1.5" fill="var(--ice)">SIDE A</text>
+          <text x="150" y="182" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.5" letter-spacing="1.2" fill="var(--ice)">33⅓ RPM</text>
+          <circle cx="150" cy="150" r="4" fill="var(--ice)" />
+        </g>
+        <g aria-hidden="true">
+          <circle cx="282" cy="22" r="10" fill="var(--ice-2)" stroke="var(--ink-2)" />
+          <circle cx="282" cy="22" r="3" fill="var(--ink-2)" />
+          <path d="M282 22 L262 160 L240 196" fill="none" stroke="var(--ink-3)" stroke-width="3" stroke-linecap="round" />
+          <rect x="226" y="190" width="22" height="13" rx="2" transform="rotate(-32 237 196)" fill="var(--ink-3)" />
+        </g>
+      </svg>
+      <span class="trace-start" data-trace-start style="left:50%;bottom:0" aria-hidden="true"></span>
+    </div>
+    <div class="text">
+      <p class="rec mono"><span class="dot"></span> {site.location}</p>
+      <h1 class="name display" data-magnetic aria-label={site.name}>
+        <span class="w" aria-hidden="true">{[...site.first].map((l) => <span class="l">{l}</span>)}</span>
+        <span class="w" aria-hidden="true">{[...site.last].map((l) => <span class="l">{l}</span>)}</span>
+      </h1>
+      <p class="thesis display">{site.thesis[0]} <em>{site.thesis[1]}</em></p>
+      <ul class="roles mono">
+        {site.roles.map((r) => <li>{r}</li>)}
+      </ul>
+    </div>
+  </div>
+  <p class="cue mono">
+    <span>Scroll ↓ · drag the record</span>
+    <span class="keys"><kbd>←</kbd><kbd>→</kbd> jump between chapters</span>
+  </p>
+</section>

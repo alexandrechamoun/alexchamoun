@@ -1,0 +1,27 @@
+---
+import { chapters, site } from '../data/site';
+---
+<nav id="scrubber" class="scrub" aria-label="Chapters">
+  <button type="button" class="go" data-go="prev" aria-label="Previous chapter">
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9.5 1.5 3 6l6.5 4.5z" /></svg>
+  </button>
+  <div class="track" data-track>
+    <span class="rail"></span>
+    <span class="fill" data-fill></span>
+    {chapters.map((c) => (
+      <a class="stop" href={`#${c.id}`} data-stop={c.id} aria-label={`${c.idx} ${c.label}`}>
+        <i></i><span>{c.label}</span>
+      </a>
+    ))}
+  </div>
+  <button type="button" class="go" data-go="next" aria-label="Next chapter">
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5 9 6l-6.5 4.5z" /></svg>
+  </button>
+  <div class="scrub-out">
+    <a href={`mailto:${site.email}`} class="u-link">
+      <svg width="13" height="10" viewBox="0 0 13 10" aria-hidden="true"><rect x=".5" y=".5" width="12" height="9" fill="none" stroke="currentColor" /><path d="M.5.5 6.5 6l6-5.5" fill="none" stroke="currentColor" /></svg>
+      <span class="lbl">Email</span>
+    </a>
+    <a href={site.resume} target="_blank" class="u-link">Résumé</a>
+  </div>
+</nav>

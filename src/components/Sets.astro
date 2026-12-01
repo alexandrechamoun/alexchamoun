@@ -1,0 +1,103 @@
+---
+import { sets } from '../data/site';
+const grooves = Array.from({ length: 30 }, (_, i) => 62 + i * 3.25);
+// Two waveforms for the beatmatch figure.
+const wave = (phase: number, amp: number) =>
+  Array.from({ length: 61 }, (_, i) => {
+    const x = 10 + i * 3.6;
+    const y = 60 + Math.sin(i / 2.4 + phase) * amp * (i % 8 === 0 ? 1.8 : 1);
+    return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+  }).join(' ');
+---
+<section id="sets" class="chapter" data-section data-label="Between sets">
+  <span class="cp" data-checkpoint aria-hidden="true">B2</span>
+  <header class="chapter-head" data-reveal>
+    <p class="kicker mono">B2 · between sets</p>
+    <h2 class="t-chapter display">Between <em>sets.</em></h2>
+  </header>
+  <p class="lede" data-reveal>{sets.lede}</p>
+
+  <div class="moves">
+    <div class="move" data-reveal>
+      <svg viewBox="0 0 240 120" aria-hidden="true">
+        <path d={wave(0, 14)} class="s-ink" stroke-width="1.2" />
+        <path d={wave(0.5, 14)} class="s-goal" stroke-width="1.2" opacity=".85" />
+        <path d="M10 108 H 226" class="s-ink" stroke-dasharray="2 4" />
+      </svg>
+      <h3>{sets.moves[0].t}</h3><p>{sets.moves[0].d}</p>
+    </div>
+    <div class="move" data-reveal style="--d:80ms">
+      <svg viewBox="0 0 240 120" aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect x={10 + i * 28} y={i < 4 ? 30 : 64} width="24" height="26" class={i === 4 ? 's-goal' : 's-ink'} fill="none" />)}
+        <path d="M122 20 V 100" class="s-goal" stroke-dasharray="3 3" />
+        <circle cx="122" cy="20" r="3.5" class="f-goal" />
+      </svg>
+      <h3>{sets.moves[1].t}</h3><p>{sets.moves[1].d}</p>
+    </div>
+    <div class="move" data-reveal style="--d:160ms">
+      <svg viewBox="0 0 240 120" aria-hidden="true">
+        <circle cx="120" cy="60" r="48" class="s-ink" />
+        <circle cx="120" cy="60" r="14" class="s-ink" />
+        <path d="M78 36 A 50 50 0 0 1 150 18" class="s-goal" stroke-width="1.5" />
+        <path d="M150 18 l-9 -3 M150 18 l-5 8" class="s-goal" stroke-width="1.5" />
+        <path d="M162 84 A 50 50 0 0 1 90 102" class="s-ink" stroke-width="1.5" />
+        <path d="M90 102 l9 3 M90 102 l5 -8" class="s-ink" stroke-width="1.5" />
+      </svg>
+      <h3>{sets.moves[2].t}</h3><p>{sets.moves[2].d}</p>
+    </div>
+  </div>
+
+  <div class="cards">
+    {sets.cards.map((c, i) => (
+      <article data-reveal style={`--d:${i * 60}ms`}><h3>{c.t}</h3><p>{c.d}</p></article>
+    ))}
+  </div>
+
+  <div class="deck" data-reveal>
+    <div class="deck-copy">
+      <p class="kicker mono">The deck</p>
+      <h3 class="display">Go on, <em>scratch it.</em></h3>
+      <p>Grab the record and pull it back and forth. Start the deck, nudge the pitch, then scratch over the beat.</p>
+      <p class="hint mono">Type <code>drop</code> anywhere to start the beat.</p>
+      <div class="deck-actions">
+        <button class="btn" type="button" data-tt-toggle aria-pressed="false">Start</button>
+        <button class="btn" type="button" data-tt-mute aria-pressed="false">Sound on</button>
+      </div>
+    </div>
+    <div>
+      <svg class="turntable" data-turntable viewBox="0 0 500 400" role="img" aria-label="A turntable. Drag the record to scratch.">
+        <rect x="8" y="8" width="484" height="384" rx="14" fill="var(--ice-2)" stroke="var(--rule)" />
+        {Array.from({ length: 48 }, (_, i) => {
+          const a = (i / 48) * Math.PI * 2;
+          return <circle cx={200 + Math.cos(a) * 176} cy={200 + Math.sin(a) * 176} r="1.6" fill="var(--ink-2)" opacity=".5" />;
+        })}
+        <g class="platter" data-tt-platter>
+          <circle cx="200" cy="200" r="168" fill="var(--ice)" stroke="var(--ink-2)" />
+          {grooves.map((r) => <circle cx="200" cy="200" r={r} fill="none" stroke="var(--ink-2)" stroke-width=".5" opacity=".32" />)}
+          <path d="M200 40 A160 160 0 0 1 358 180" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".14" />
+          <circle cx="200" cy="200" r="52" fill="var(--goal)" />
+          <text x="200" y="178" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="1.6" fill="var(--ice)">ALEXANDRE</text>
+          <text x="200" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1.4" fill="var(--ice)">SIDE B · MTL</text>
+          <rect x="196" y="150" width="8" height="8" fill="var(--ice)" opacity=".8" />
+          <circle cx="200" cy="200" r="5" fill="var(--ice)" />
+        </g>
+        <g data-tt-arm style="transform-origin:430px 80px; transform: rotate(-18deg); transition: transform .9s cubic-bezier(.2,.7,.2,1)">
+          <circle cx="430" cy="80" r="22" fill="var(--ice)" stroke="var(--ink-2)" />
+          <circle cx="430" cy="80" r="7" fill="var(--ink-2)" />
+          <path d="M430 80 L392 238 L330 268" fill="none" stroke="var(--ink-3)" stroke-width="4" stroke-linecap="round" />
+          <rect x="314" y="258" width="30" height="18" rx="3" transform="rotate(-25 329 267)" fill="var(--ink-3)" />
+        </g>
+        <rect x="456" y="190" width="10" height="160" rx="5" fill="var(--ice)" stroke="var(--rule)" />
+        <line x1="448" y1="270" x2="474" y2="270" stroke="var(--ink-2)" />
+        <rect x="448" y="262" width="26" height="16" rx="3" fill="var(--ink-3)" data-tt-fader style="cursor:ns-resize" />
+        <text x="461" y="368" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="var(--ink-2)">PITCH</text>
+        <g data-tt-start style="cursor:pointer">
+          <rect x="28" y="346" width="64" height="28" rx="4" fill="var(--ice)" stroke="var(--rule)" />
+          <text x="60" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1" fill="var(--ink)">START</text>
+        </g>
+        <circle cx="112" cy="360" r="4" fill="var(--ink-2)" data-tt-led />
+      </svg>
+      <p class="tt-readout mono"><span data-tt-rpm>33⅓ RPM · stopped</span><span data-tt-pitch>pitch +0.0%</span></p>
+    </div>
+  </div>
+</section>

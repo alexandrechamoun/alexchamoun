@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+import Scrubber from '../components/Scrubber.astro';
+const og = new URL('/og.png', site.url).href;
+---
+<!doctype html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <link rel="canonical" href={site.url} />
+    <meta name="theme-color" content="#0f1214" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:url" content={site.url} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={og} />
+    <!-- Runs before paint so the saved theme never flashes. Hash is added to the CSP at build time. -->
+    <script is:inline>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='day'||t==='night')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <a class="brand" href="#start" aria-label={`${site.name}, back to top`}>
+        <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+          <circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" stroke-width=".6" opacity=".5" />
+          <circle cx="13" cy="13" r="4" fill="var(--goal)" />
+          <circle cx="13" cy="13" r="1" fill="var(--ice)" />
+        </svg>
+        {site.name}
+      </a>
+      <nav class="head-links" aria-label="Elsewhere">
+        <a href={site.github} rel="me noopener" target="_blank">GitHub</a>
+        <a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+        <a href={`mailto:${site.email}`}>Email</a>
+        <a href={site.resume} target="_blank" class="keep">Résumé</a>
+        <button class="lights" type="button" data-theme-toggle aria-pressed="true" aria-label="Switch to day mode">
+          <span class="bulb" aria-hidden="true"></span><span data-theme-label>night</span>
+        </button>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-foot mono">
+      <span>Designed and built by hand. Astro, one WebGL shader, self-hosted type, strict CSP, no tracking.</span>
+      <span>© {new Date().getFullYear()} {site.name}</span>
+    </footer>
+    <Scrubber />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

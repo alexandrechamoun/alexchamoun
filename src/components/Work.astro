@@ -1,0 +1,68 @@
+---
+import { projects, alsoBuilt, site } from '../data/site';
+import Diagram from './Diagram.astro';
+const emblems: Record<string, string> = {
+  agent: '<circle cx="27" cy="27" r="24" /><circle cx="27" cy="27" r="14" /><path d="M27 3v10M27 41v10M3 27h10M41 27h10" /><circle cx="27" cy="27" r="3" class="dot" />',
+  tally: '<circle cx="27" cy="27" r="24" /><path d="M17 16v22M23 16v22M29 16v22M35 16v22M13 34 40 20" />',
+  lockedin: '<circle cx="27" cy="27" r="24" /><rect x="17" y="25" width="20" height="15" rx="2" /><path d="M21 25v-5a6 6 0 0 1 12 0v5" /><circle cx="27" cy="32" r="2" class="dot" />',
+  fraud: '<circle cx="27" cy="27" r="24" /><rect x="13" y="18" width="28" height="18" rx="2" /><path d="M13 23h28" /><path d="M31 29l6 6M37 29l-6 6" class="hot" />',
+};
+---
+<section id="work" class="chapter" data-section data-label="Work">
+  <span class="cp" data-checkpoint aria-hidden="true">A1</span>
+  <header class="chapter-head" data-reveal>
+    <p class="kicker mono">A1 · selected work</p>
+    <h2 class="t-chapter display">On the <em>record.</em></h2>
+  </header>
+
+  <div class="work-top">
+    <p class="lede" data-reveal>Four builds, the security one first. What each one does, how it was built, then why it exists.</p>
+    <div class="now" data-reveal data-gh={site.githubUser}>
+      <p class="now-head mono">Now pushing <span class="live" data-gh-status>live from GitHub</span></p>
+      <ul class="now-list" data-gh-list>
+        <li><span class="repo">…</span><span class="desc">Loading recent activity</span><span class="ago mono"></span></li>
+      </ul>
+      <p class="now-spark mono"><span class="spark" data-gh-spark aria-hidden="true"></span><span data-gh-count>Pushes to public repos, last 30 days</span></p>
+    </div>
+  </div>
+
+  {projects.map((p, i) => (
+    <article class="panel" id={`work-${p.id}`} data-reveal>
+      <div class="visual">
+        <Diagram kind={p.diagram} />
+      </div>
+      <div class="text">
+        <svg class="emblem" viewBox="0 0 54 54" aria-hidden="true" fill="none" stroke="var(--ink-2)" stroke-width="1.2" set:html={emblems[p.diagram]} />
+        <p class="mono top"><span>{String(i + 1).padStart(2, '0')}</span><span class="sep">·</span><span>{p.year}</span><span class="sep">·</span><span>{p.lang}</span></p>
+        <h3 class="title display">{p.title}</h3>
+        <p class="tag">{p.tag}</p>
+        <p class="result">{p.result}</p>
+        <dl class="back">
+          <div><dt class="mono">t − 1 <span class="sep">·</span> built</dt><dd>{p.built}</dd></div>
+          <div><dt class="mono">t − 2 <span class="sep">·</span> why</dt><dd>{p.why}</dd></div>
+        </dl>
+        <div class="stats">
+          {p.stats.map((s) => <div><b>{s.n}</b><span class="mono">{s.l}</span></div>)}
+        </div>
+        {p.links.length > 0 && (
+          <p class="p-links">
+            {p.links.map((l) => <a class="arrow-link mono" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+          </p>
+        )}
+      </div>
+    </article>
+  ))}
+
+  <div class="also" data-reveal>
+    <h4 class="mono">Also built</h4>
+    <ul>
+      {alsoBuilt.map((a) => <li><b>{a.name}</b><span>{a.note}</span></li>)}
+    </ul>
+  </div>
+  <p class="everything"><a class="arrow-link mono" href={site.github} target="_blank" rel="noopener">Everything else is on GitHub</a></p>
+</section>
+
+<style is:global>
+  .emblem .dot { fill: var(--goal); stroke: none; }
+  .emblem .hot { stroke: var(--goal); }
+</style>

@@ -1,0 +1,35 @@
+---
+import { contact, site } from '../data/site';
+---
+<section id="contact" class="chapter contact" data-section data-label="Contact">
+  <span class="cp" data-checkpoint aria-hidden="true">B3</span>
+  <header class="chapter-head" data-reveal>
+    <p class="kicker mono">B3 · contact</p>
+    <h2 class="t-chapter display">Drop a <em>line.</em></h2>
+  </header>
+  <div class="grid-2 top">
+    <div data-reveal>
+      <p class="lede">{contact.lede}</p>
+      <a class="mail display" href={`mailto:${site.email}`}>{site.email}</a>
+      <p class="chips">
+        <a class="chip" href={site.github} target="_blank" rel="me noopener">GitHub</a>
+        <a class="chip" href={site.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
+        <a class="chip" href={site.resume} target="_blank">Résumé</a>
+        <a class="chip" href={site.resume} download="Alexandre-Chamoun-Resume.pdf">Download résumé</a>
+      </p>
+    </div>
+    <div class="elsewhere" data-reveal style="--d:80ms">
+      <h4 class="mono">Elsewhere</h4>
+      <ul>
+        {contact.elsewhere.map((e) => (
+          <li><a href={e.href} target="_blank" rel="noopener">{e.label}<span>{new URL(e.href).host} ↗</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="closing" data-reveal>
+    <p>Read the room. Then play to it.</p>
+    <span class="mono">Rule one, behind the decks and in front of a terminal.</span>
+  </div>
+  <span class="tail" data-trace-end aria-hidden="true"></span>
+</section>

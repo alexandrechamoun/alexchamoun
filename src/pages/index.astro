@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Work from '../components/Work.astro';
+import About from '../components/About.astro';
+import Certs from '../components/Certs.astro';
+import Sets from '../components/Sets.astro';
+import Contact from '../components/Contact.astro';
+---
+<Base>
+  <svg class="trace" data-trace aria-hidden="true">
+    <path class="ghost" data-trace-ghost />
+    <path class="ink" data-trace-ink />
+    <circle class="tip" data-trace-tip r="5" />
+  </svg>
+  <Hero />
+  <Work />
+  <About />
+  <Certs />
+  <Sets />
+  <Contact />
+</Base>

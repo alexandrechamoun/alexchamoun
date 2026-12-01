@@ -1,0 +1,32 @@
+---
+import { certs } from '../data/site';
+const earned = certs.items.filter((c) => c.status !== 'in progress');
+const issuers = new Set(earned.map((c) => c.issuer)).size;
+const cls = (s: string) => (s === 'in progress' ? 'stamp pending' : s === 'completed' ? 'stamp done' : 'stamp');
+---
+<section id="certs" class="chapter" data-section data-label="Credentials">
+  <span class="cp" data-checkpoint aria-hidden="true">B1</span>
+  <header class="chapter-head" data-reveal>
+    <p class="kicker mono">B1 · credentials</p>
+    <h2 class="t-chapter display">Credentials <em>verified.</em></h2>
+  </header>
+  <div class="certs-top" data-reveal>
+    <p class="lede">{certs.intro}</p>
+    <div class="tally-row">
+      <div><b>{earned.length}</b><span class="mono">Earned</span></div>
+      <div><b>{issuers}</b><span class="mono">Issuers</span></div>
+      <div><b>{certs.items.length - earned.length}</b><span class="mono">In progress</span></div>
+    </div>
+  </div>
+  <ol class="cert-list">
+    {certs.items.map((c, i) => (
+      <li class="row" data-reveal style={`--d:${i * 40}ms`}>
+        <span class="date mono">{c.date}</span>
+        <span class="name">{c.name}</span>
+        <span class="issuer muted">{c.issuer}</span>
+        <span class="group mono">{c.group}</span>
+        <span class={cls(c.status)}>{c.status}</span>
+      </li>
+    ))}
+  </ol>
+</section>

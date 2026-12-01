@@ -1,0 +1,114 @@
+---
+// One hand-drawn SVG per project. Colours come from the theme tokens via CSS classes.
+const { kind } = Astro.props as { kind: 'agent' | 'tally' | 'lockedin' | 'fraud' };
+---
+{kind === 'agent' && (
+  <svg class="diagram" viewBox="0 0 480 320" role="img" aria-label="Three data sources feed a Claude agent through tool calls, which outputs findings ranked by severity.">
+    {[
+      { y: 60, a: 'NOZOMI', b: 'asset inventory' },
+      { y: 140, a: 'ORCA', b: 'cloud findings' },
+      { y: 220, a: 'NVD / CVE', b: 'known vulns' },
+    ].map((s) => (
+      <g>
+        <rect x="24" y={s.y} width="112" height="44" class="s-ink f-ice" />
+        <text x="34" y={s.y + 19} class="t-ink">{s.a}</text>
+        <text x="34" y={s.y + 34}>{s.b}</text>
+        <path d={`M136 ${s.y + 22} C 170 ${s.y + 22}, 170 162, 196 162`} class="s-ink flow" />
+      </g>
+    ))}
+    <circle cx="238" cy="162" r="42" class="s-goal f-ice" stroke-width="1.5" />
+    <text x="238" y="158" text-anchor="middle" class="t-ink">CLAUDE</text>
+    <text x="238" y="172" text-anchor="middle">tool_call()</text>
+    <path d="M280 162 H 312" class="s-goal flow" />
+    <text x="320" y="64" class="t-ink">FINDINGS · RANKED</text>
+    {[
+      { y: 80, w: 128, l: 'CRITICAL', g: true },
+      { y: 112, w: 100, l: 'HIGH', g: true },
+      { y: 144, w: 76, l: 'MEDIUM' },
+      { y: 176, w: 52, l: 'LOW' },
+      { y: 208, w: 30, l: 'INFO' },
+    ].map((r) => (
+      <g>
+        <rect x="320" y={r.y} width={r.w} height="16" class={r.g ? 'f-goal' : ''} fill={r.g ? undefined : 'var(--ink-2)'} opacity={r.g ? 0.9 : 0.35} />
+        <text x="320" y={r.y + 28}>{r.l}</text>
+      </g>
+    ))}
+    <line x1="24" y1="286" x2="456" y2="286" class="s-rule" />
+    <text x="24" y="304">CVSS × CRITICALITY × EXPOSURE</text>
+    <text x="456" y="304" text-anchor="end" class="t-goal">119 ASSETS</text>
+  </svg>
+)}
+{kind === 'tally' && (
+  <svg class="diagram" viewBox="0 0 480 320" role="img" aria-label="Three organizations share one Postgres database, separated by row-level security, with Stripe keeping each subscription in sync.">
+    {['ORG A', 'ORG B', 'ORG C'].map((o, i) => (
+      <g>
+        <rect x={36 + i * 108} y="36" width="92" height="96" class="s-ink f-ice" />
+        <text x={46 + i * 108} y="54" class="t-ink">{o}</text>
+        {[0, 1, 2, 3, 4].map((d) => (
+          <rect x={46 + i * 108 + d * 15} y={120 - [30, 44, 22, 50, 36][(d + i) % 5]} width="9" height={[30, 44, 22, 50, 36][(d + i) % 5]} fill="var(--ink-2)" opacity=".45" />
+        ))}
+        <path d={`M${82 + i * 108} 132 V 182`} class="s-ink flow" />
+      </g>
+    ))}
+    <line x1="136" y1="30" x2="136" y2="250" class="s-goal" stroke-dasharray="3 3" />
+    <line x1="244" y1="30" x2="244" y2="250" class="s-goal" stroke-dasharray="3 3" />
+    <text x="140" y="26" class="t-goal">RLS</text>
+    <text x="248" y="26" class="t-goal">RLS</text>
+    <ellipse cx="190" cy="192" rx="160" ry="10" class="s-ink f-ice" />
+    <path d="M30 192 V 236 A160 10 0 0 0 350 236 V 192" class="s-ink" />
+    <text x="190" y="226" text-anchor="middle" class="t-ink">POSTGRES · SUPABASE</text>
+    <rect x="380" y="60" width="80" height="44" class="s-goal f-ice" />
+    <text x="390" y="79" class="t-ink">STRIPE</text>
+    <text x="390" y="94">per seat</text>
+    <path d="M420 104 V 150 C 420 190, 380 200, 352 205" class="s-goal flow" />
+    <text x="364" y="134">webhook</text>
+    <line x1="24" y1="286" x2="456" y2="286" class="s-rule" />
+    <text x="24" y="304">NIGHTLY ENCRYPTED BACKUPS · 30 DAYS</text>
+    <text x="456" y="304" text-anchor="end" class="t-goal">25+ USERS</text>
+  </svg>
+)}
+{kind === 'lockedin' && (
+  <svg class="diagram" viewBox="0 0 480 320" role="img" aria-label="League data from Sleeper and ESPN goes through a language model and comes out as a recommended lineup.">
+    <rect x="24" y="70" width="104" height="44" class="s-ink f-ice" /><text x="34" y="89" class="t-ink">SLEEPER</text><text x="34" y="104">league API</text>
+    <rect x="24" y="170" width="104" height="44" class="s-ink f-ice" /><text x="34" y="189" class="t-ink">ESPN</text><text x="34" y="204">league API</text>
+    <path d="M128 92 C 160 92, 160 142, 186 142" class="s-ink flow" />
+    <path d="M128 192 C 160 192, 160 142, 186 142" class="s-ink flow" />
+    <rect x="186" y="118" width="96" height="48" rx="24" class="s-goal f-ice" stroke-width="1.5" />
+    <text x="234" y="139" text-anchor="middle" class="t-ink">LLM</text>
+    <text x="234" y="153" text-anchor="middle">your roster</text>
+    <path d="M282 142 H 314" class="s-goal flow" />
+    <text x="324" y="44" class="t-ink">LINEUP · WEEK 12</text>
+    {['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX'].map((p, i) => (
+      <g>
+        <rect x="324" y={54 + i * 28} width="132" height="22" class="s-rule f-ice" />
+        <text x="332" y={69 + i * 28} class="t-ink">{p}</text>
+        <rect x="370" y={61 + i * 28} width={[60, 48, 54, 66, 40, 34, 50][i]} height="8" fill="var(--ink-2)" opacity=".4" />
+        <text x="446" y={69 + i * 28} text-anchor="end" class={i === 6 ? 't-goal' : ''}>{i === 6 ? 'SWAP' : '✓'}</text>
+      </g>
+    ))}
+    <line x1="24" y1="286" x2="456" y2="286" class="s-rule" />
+    <text x="24" y="304">SUPABASE · STRIPE · CUSTOM DOMAIN</text>
+    <text x="456" y="304" text-anchor="end" class="t-goal">100+ VISITORS</text>
+  </svg>
+)}
+{kind === 'fraud' && (
+  <svg class="diagram" viewBox="0 0 480 320" role="img" aria-label="A heavily imbalanced dataset is rebalanced with SMOTE, then a Random Forest reaches a ROC-AUC of 0.999.">
+    <text x="24" y="40" class="t-ink">BEFORE</text>
+    <rect x="24" y="52" width="150" height="18" fill="var(--ink-2)" opacity=".45" /><text x="24" y="84">legit</text>
+    <rect x="24" y="94" width="2" height="18" class="f-goal" /><text x="24" y="126" class="t-goal">fraud</text>
+    <path d="M100 146 V 172" class="s-goal flow" />
+    <text x="110" y="164">SMOTE</text>
+    <text x="24" y="196" class="t-ink">AFTER (TRAIN)</text>
+    <rect x="24" y="208" width="150" height="18" fill="var(--ink-2)" opacity=".45" />
+    <rect x="24" y="234" width="150" height="18" class="f-goal" opacity=".85" />
+    <rect x="238" y="40" width="218" height="218" class="s-rule" />
+    <line x1="238" y1="258" x2="456" y2="40" class="s-rule" stroke-dasharray="3 4" />
+    <path d="M238 258 C 240 70, 250 44, 456 40" class="s-goal" stroke-width="2" />
+    <text x="248" y="248">FPR →</text>
+    <text x="244" y="58">TPR</text>
+    <text x="446" y="236" text-anchor="end" class="t-goal">AUC 0.999</text>
+    <line x1="24" y1="286" x2="456" y2="286" class="s-rule" />
+    <text x="24" y="304">RANDOM FOREST · HELD-OUT EVALUATION</text>
+    <text x="456" y="304" text-anchor="end" class="t-goal">284,807 ROWS</text>
+  </svg>
+)}
