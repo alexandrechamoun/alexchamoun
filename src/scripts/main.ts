@@ -112,11 +112,8 @@ function initTrace() {
     if (!pts.length) return;
     const gx = pts[0].x;
     let d = `M${s.x} ${s.y}`;
-    // fall from the record and curve into the gutter before the photo (if any), so the line never crosses it
-    const via = document.querySelector('[data-trace-via]');
-    const vy = via ? via.getBoundingClientRect().top - mb.top - 24 : pts[0].y - 120;
-    const drop = Math.max(60, (vy - s.y) * 0.45);
-    d += ` C ${s.x} ${s.y + drop}, ${gx} ${vy - drop}, ${gx} ${vy}`;
+    // fall from the record, curve into the gutter
+    d += ` C ${s.x} ${s.y + 160}, ${gx} ${pts[0].y - 260}, ${gx} ${pts[0].y - 120}`;
     pts.forEach((p, i) => {
       // a short waveform burst just above each checkpoint, like a needle hitting a track
       const y0 = p.y - 110, amp = 9;

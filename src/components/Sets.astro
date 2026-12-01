@@ -1,5 +1,5 @@
 ---
-import { sets } from '../data/site';
+import { sets, photo } from '../data/site';
 const grooves = Array.from({ length: 30 }, (_, i) => 62 + i * 3.25);
 // Two waveforms for the beatmatch figure.
 const wave = (phase: number, amp: number) =>
@@ -15,7 +15,24 @@ const wave = (phase: number, amp: number) =>
     <p class="kicker mono">B2 · between sets</p>
     <h2 class="t-chapter display">Between <em>sets.</em></h2>
   </header>
-  <p class="lede" data-reveal>{sets.lede}</p>
+  <div class="sets-top">
+    <div class="sets-copy" data-reveal>
+      <p class="lede">{sets.lede}</p>
+      <div class="photo-cap">
+        <p class="display">{photo.caption}</p>
+        <span class="mono">{photo.meta}</span>
+      </div>
+    </div>
+    <figure class="sets-photo" data-reveal style="--d:120ms">
+      <img
+        src="/img/dj-900.webp"
+        srcset="/img/dj-600.webp 600w, /img/dj-900.webp 900w, /img/dj-1200.webp 1200w"
+        sizes="(min-width: 1000px) 460px, 100vw"
+        width="1200" height="1600"
+        alt={photo.alt}
+        loading="lazy" decoding="async" />
+    </figure>
+  </div>
 
   <div class="moves">
     <div class="move" data-reveal>
