@@ -21,8 +21,6 @@ npm run build    # outputs dist/ and writes dist/_headers with the CSP
 | Scroll line, scrubber, theme, reveals | `src/scripts/main.ts` |
 | Hero shader | `src/scripts/groove.ts` |
 | Turntable and synthesized audio | `src/scripts/turntable.ts`, `src/scripts/audio.ts` |
-| Activity bar (browser side) | `src/scripts/github.ts` |
-| Activity count across public + private repos | `netlify/functions/activity.mjs` (needs `GITHUB_TOKEN` in Netlify) |
 | Security headers | `scripts/csp-headers.mjs` (runs after build) |
 
 ## Easter egg

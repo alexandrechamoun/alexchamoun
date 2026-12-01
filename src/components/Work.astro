@@ -17,14 +17,13 @@ const emblems: Record<string, string> = {
 
   <div class="work-top">
     <p class="lede" data-reveal>Four builds, the security one first. What each one does, how it was built, then why it exists.</p>
-    <div class="now" data-reveal data-activity>
-      <p class="now-head mono">Side A · featured <span class="live" data-gh-status>four builds</span></p>
+    <div class="now" data-reveal>
+      <p class="now-head mono">Side A · featured <span class="live">four builds</span></p>
       <ul class="now-list">
         {projects.map((p) => (
           <li><a class="repo" href={`#work-${p.id}`}>{p.short} ↓</a><span class="desc">{p.blurb}</span><span class="ago mono">{p.year}</span></li>
         ))}
       </ul>
-      <p class="now-spark mono"><span class="spark" data-gh-spark aria-hidden="true"></span><span data-gh-count>Pushes to repos, last 30 days</span></p>
     </div>
   </div>
 

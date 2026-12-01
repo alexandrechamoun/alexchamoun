@@ -1,6 +1,5 @@
 import { initGroove } from './groove';
 import { initTurntables } from './turntable';
-import { initGitHub } from './github';
 
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -177,4 +176,3 @@ initTrace();
 initMagnetic();
 initGroove();
 initTurntables();
-initGitHub();
