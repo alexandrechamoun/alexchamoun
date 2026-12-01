@@ -163,12 +163,12 @@ export const about = {
     { t: 'Basketball', d: 'Over ten years of basketball, playing for WILBA and WIOBL.', more: true },
   ],
   history: [
-    { org: 'Air Canada', role: 'Cybersecurity Engineering / Analyst Intern', when: 'Aug 2026 – Dec 2026', note: 'OT and cloud security. Built the vulnerability finder.' },
-    { org: 'Torchia Communications', role: 'Software Development Intern, Internal Tools', when: 'May 2025 – Aug 2025', note: 'Replaced third-party SaaS with an in-house time and project platform.' },
-    { org: 'Concordia University', role: 'B.Eng. Software Engineering, Co-op', when: '2025 – 2029', note: 'Gina Cody School of Engineering and Computer Science.' },
-    { org: 'Centrik Translations', role: 'Project Coordinator', when: 'May 2023 – Apr 2025', note: 'End-to-end translation pipelines, on-time delivery.' },
-    { org: 'John Abbott College', role: 'DEC, Social Science with Math', when: '2023 – 2025', note: 'Honour Roll.' },
-    { org: 'Self-employed', role: 'DJ', when: '2022 – 2025', note: 'Live events across Montréal.' },
+    { org: 'Air Canada', mono: 'AC', logo: '', role: 'Cybersecurity Engineering / Analyst Intern', when: 'Aug 2026 – Dec 2026', note: 'OT and cloud security. Built the vulnerability finder.' },
+    { org: 'Torchia Communications', mono: 'TC', logo: '', role: 'Software Development Intern, Internal Tools', when: 'May 2025 – Aug 2025', note: 'Replaced third-party SaaS with an in-house time and project platform.' },
+    { org: 'Concordia University', mono: 'CU', logo: '', role: 'B.Eng. Software Engineering, Co-op', when: '2025 – 2029', note: 'Gina Cody School of Engineering and Computer Science.' },
+    { org: 'Centrik Translations', mono: 'CT', logo: '', role: 'Project Coordinator', when: 'May 2023 – Apr 2025', note: 'End-to-end translation pipelines, on-time delivery.' },
+    { org: 'John Abbott College', mono: 'JA', logo: '', role: 'DEC, Social Science with Math', when: '2023 – 2025', note: 'Honour Roll.' },
+    { org: 'Self-employed', mono: '', logo: '', role: 'DJ', when: '2022 – 2025', note: 'Live events across Montréal.' },
   ],
 };
 

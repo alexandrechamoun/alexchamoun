@@ -1,5 +1,5 @@
 ---
-import { projects, site } from '../data/site';
+import { projects } from '../data/site';
 import Diagram from './Diagram.astro';
 const emblems: Record<string, string> = {
   agent: '<circle cx="27" cy="27" r="24" /><circle cx="27" cy="27" r="14" /><path d="M27 3v10M27 41v10M3 27h10M41 27h10" /><circle cx="27" cy="27" r="3" class="dot" />',
@@ -63,7 +63,6 @@ const emblems: Record<string, string> = {
     </article>
   ))}
 
-  <p class="everything"><a class="arrow-link mono" href={site.github} target="_blank" rel="noopener">Everything else is on GitHub</a></p>
 </section>
 
 <style is:global>
