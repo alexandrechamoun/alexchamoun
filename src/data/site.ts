@@ -24,6 +24,12 @@ export const site = {
 };
 
 // Side A / side B numbering, like a record sleeve.
+export const photo = {
+  alt: 'Alexandre from behind at a Pioneer DJ controller, facing a crowded dance floor lit in blue and pink. The crowd is blurred.',
+  caption: 'Watch the floor, not the decks.',
+  meta: 'Behind the decks, January 2024',
+};
+
 export const chapters = [
   { id: 'start', label: 'Start', idx: '00' },
   { id: 'work', label: 'Work', idx: 'A1' },
@@ -47,6 +53,7 @@ export type Project = {
   stats: { n: string; l: string }[];
   links: { label: string; href: string }[];
   diagram: 'agent' | 'tally' | 'lockedin' | 'fraud';
+  shot?: { name: string; w: number; h: number; alt: string };
 };
 
 export const projects: Project[] = [
@@ -93,6 +100,7 @@ export const projects: Project[] = [
     ],
     links: [{ label: 'tallycanada.ca', href: 'https://tallycanada.ca' }],
     diagram: 'tally',
+    shot: { name: 'tally', w: 1566, h: 625, alt: 'The Tally homepage: a timesheet with a day of entries across four client projects, totalling six hours.' },
   },
   {
     id: 'lockedin',
@@ -115,6 +123,7 @@ export const projects: Project[] = [
     ],
     links: [{ label: 'lockedinsports.dev', href: 'https://lockedinsports.dev' }],
     diagram: 'lockedin',
+    shot: { name: 'lockedin', w: 1576, h: 804, alt: 'LockedIn AI tools page, showing Draft Guru with league size, draft position, scoring and roster format inputs.' },
   },
   {
     id: 'fraud',

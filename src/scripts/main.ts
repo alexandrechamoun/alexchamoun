@@ -104,13 +104,19 @@ function initTrace() {
     svg.setAttribute('height', String(H));
     svg.setAttribute('viewBox', `0 0 ${mb.width} ${H}`);
     const pos = (el: Element) => { const b = el.getBoundingClientRect(); return { x: b.left - mb.left + b.width / 2, y: b.top - mb.top + b.height / 2 }; };
-    const s = pos(start);
+    let s = pos(start);
+    // On phones the text sits under the record, so leave from the record's left edge instead of its bottom.
+    const rec = document.querySelector('[data-record]');
+    if (rec && innerWidth <= 720) { const rb = rec.getBoundingClientRect(); s = { x: rb.left - mb.left, y: rb.top - mb.top + rb.height / 2 }; }
     const pts = cps.map(pos);
     if (!pts.length) return;
     const gx = pts[0].x;
     let d = `M${s.x} ${s.y}`;
-    // fall from the record, curve into the gutter
-    d += ` C ${s.x} ${s.y + 160}, ${gx} ${pts[0].y - 260}, ${gx} ${pts[0].y - 120}`;
+    // fall from the record and curve into the gutter before the photo (if any), so the line never crosses it
+    const via = document.querySelector('[data-trace-via]');
+    const vy = via ? via.getBoundingClientRect().top - mb.top - 24 : pts[0].y - 120;
+    const drop = Math.max(60, (vy - s.y) * 0.45);
+    d += ` C ${s.x} ${s.y + drop}, ${gx} ${vy - drop}, ${gx} ${vy}`;
     pts.forEach((p, i) => {
       // a short waveform burst just above each checkpoint, like a needle hitting a track
       const y0 = p.y - 110, amp = 9;

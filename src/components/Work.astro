@@ -30,6 +30,15 @@ const emblems: Record<string, string> = {
   {projects.map((p, i) => (
     <article class="panel" id={`work-${p.id}`} data-reveal>
       <div class="visual">
+        {p.shot && (
+          <figure class="shot">
+            <img
+              src={`/img/${p.shot.name}-800.webp`}
+              srcset={`/img/${p.shot.name}-800.webp 800w, /img/${p.shot.name}-${p.shot.w}.webp ${p.shot.w}w`}
+              sizes="(min-width: 1000px) 56vw, 100vw"
+              width={p.shot.w} height={p.shot.h} alt={p.shot.alt} loading="lazy" decoding="async" />
+          </figure>
+        )}
         <Diagram kind={p.diagram} />
       </div>
       <div class="text">

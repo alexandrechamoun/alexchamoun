@@ -159,10 +159,17 @@ main { position: relative; }
 kbd { font-family: var(--font-mono); font-size: 10px; border: 1px solid var(--rule); border-radius: 3px; padding: 1px 5px; margin-right: 4px; }
 
 /* ---------- photo ---------- */
-.photo { margin-top: 46px; padding-left: calc(var(--gutter) - 40px); }
+.photo {
+  display: grid; grid-template-columns: minmax(0, 520px) 1fr; gap: clamp(28px, 4vw, 64px); align-items: end;
+  max-width: calc(var(--max) + var(--gutter) + var(--pad)); padding: clamp(40px, 5vw, 72px) var(--pad) 0 var(--gutter);
+}
 .photo figure { margin: 0; }
-.photo img { width: 100%; height: auto; }
-.photo figcaption { display: flex; justify-content: space-between; margin-top: 12px; color: var(--ink-2); }
+.photo img { width: 100%; height: auto; border-radius: 2px; }
+.photo-cap { padding-bottom: 8px; }
+.photo-cap p { font-size: clamp(28px, 3vw, 46px); line-height: 1.02; letter-spacing: -.02em; font-style: italic; max-width: 11em; }
+.photo-cap span { display: block; margin-top: 14px; color: var(--ink-2); text-transform: uppercase; }
+.shot { margin: 0 0 16px; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--ice-2); }
+.shot img { width: 100%; height: auto; }
 
 /* ---------- work ---------- */
 .work-top { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 4vw, 64px); align-items: start; margin-bottom: clamp(48px, 6vw, 90px); }
@@ -323,6 +330,7 @@ kbd { font-family: var(--font-mono); font-size: 10px; border: 1px solid var(--ru
 @media (max-width: 1000px) {
   .work-top, .grid-2, .panel, .certs-top, .deck { grid-template-columns: 1fr; }
   .panel .visual { position: static; }
+  .photo { grid-template-columns: 1fr; }
   .history li { grid-template-columns: 40px 1fr; }
   .history li .role, .history li .when { grid-column: 2; text-align: left; }
   .cert-list .row { grid-template-columns: 70px 1fr auto; }
@@ -334,7 +342,8 @@ kbd { font-family: var(--font-mono); font-size: 10px; border: 1px solid var(--ru
 @media (max-width: 720px) {
   :root { --gutter: 44px; }
   .head-links a:not(.keep) { display: none; }
-  .hero .inner { grid-template-columns: 1fr; padding-top: 96px; }
+  .hero .inner { grid-template-columns: 1fr; padding-top: 96px; padding-left: var(--gutter); }
+  .cue { left: var(--gutter); }
   .mark { justify-self: start; }
   .record { width: 150px; }
   .cue .keys { display: none; }
