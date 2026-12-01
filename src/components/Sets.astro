@@ -16,51 +16,51 @@ const wave = (phase: number, amp: number) =>
     <h2 class="t-chapter display">Between <em>sets.</em></h2>
   </header>
   <div class="sets-top">
-    <div class="sets-copy" data-reveal>
-      <p class="lede">{sets.lede}</p>
-      <div class="photo-cap">
-        <p class="display">{photo.caption}</p>
-        <span class="mono">{photo.meta}</span>
-      </div>
-    </div>
-    <figure class="sets-photo" data-reveal style="--d:120ms">
+    <figure class="sets-photo" data-reveal>
       <img
         src="/img/dj-900.webp"
         srcset="/img/dj-600.webp 600w, /img/dj-900.webp 900w, /img/dj-1200.webp 1200w"
-        sizes="(min-width: 1000px) 460px, 100vw"
+        sizes="(min-width: 1000px) 440px, 100vw"
         width="1200" height="1600"
         alt={photo.alt}
         loading="lazy" decoding="async" />
+      <figcaption>
+        <span class="display">{photo.caption}</span>
+        <span class="mono">{photo.meta}</span>
+      </figcaption>
     </figure>
-  </div>
 
-  <div class="moves">
-    <div class="move" data-reveal>
-      <svg viewBox="0 0 240 120" aria-hidden="true">
-        <path d={wave(0, 14)} class="s-ink" stroke-width="1.2" />
-        <path d={wave(0.5, 14)} class="s-goal" stroke-width="1.2" opacity=".85" />
-        <path d="M10 108 H 226" class="s-ink" stroke-dasharray="2 4" />
-      </svg>
-      <h3>{sets.moves[0].t}</h3><p>{sets.moves[0].d}</p>
-    </div>
-    <div class="move" data-reveal style="--d:80ms">
-      <svg viewBox="0 0 240 120" aria-hidden="true">
-        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect x={10 + i * 28} y={i < 4 ? 30 : 64} width="24" height="26" class={i === 4 ? 's-goal' : 's-ink'} fill="none" />)}
-        <path d="M122 20 V 100" class="s-goal" stroke-dasharray="3 3" />
-        <circle cx="122" cy="20" r="3.5" class="f-goal" />
-      </svg>
-      <h3>{sets.moves[1].t}</h3><p>{sets.moves[1].d}</p>
-    </div>
-    <div class="move" data-reveal style="--d:160ms">
-      <svg viewBox="0 0 240 120" aria-hidden="true">
-        <circle cx="120" cy="60" r="48" class="s-ink" />
-        <circle cx="120" cy="60" r="14" class="s-ink" />
-        <path d="M78 36 A 50 50 0 0 1 150 18" class="s-goal" stroke-width="1.5" />
-        <path d="M150 18 l-9 -3 M150 18 l-5 8" class="s-goal" stroke-width="1.5" />
-        <path d="M162 84 A 50 50 0 0 1 90 102" class="s-ink" stroke-width="1.5" />
-        <path d="M90 102 l9 3 M90 102 l5 -8" class="s-ink" stroke-width="1.5" />
-      </svg>
-      <h3>{sets.moves[2].t}</h3><p>{sets.moves[2].d}</p>
+    <div class="sets-side">
+      <p class="lede" data-reveal style="--d:80ms">{sets.lede}</p>
+      <ol class="moves">
+        <li class="move" data-reveal style="--d:120ms">
+          <svg viewBox="0 0 240 120" aria-hidden="true">
+            <path d={wave(0, 14)} class="s-ink" stroke-width="1.2" />
+            <path d={wave(0.5, 14)} class="s-goal" stroke-width="1.2" opacity=".85" />
+            <path d="M10 108 H 226" class="s-ink" stroke-dasharray="2 4" />
+          </svg>
+          <div><span class="mono n">01</span><h3>{sets.moves[0].t}</h3><p>{sets.moves[0].d}</p></div>
+        </li>
+        <li class="move" data-reveal style="--d:180ms">
+          <svg viewBox="0 0 240 120" aria-hidden="true">
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect x={10 + i * 28} y={i < 4 ? 30 : 64} width="24" height="26" class={i === 4 ? 's-goal' : 's-ink'} fill="none" />)}
+            <path d="M122 20 V 100" class="s-goal" stroke-dasharray="3 3" />
+            <circle cx="122" cy="20" r="3.5" class="f-goal" />
+          </svg>
+          <div><span class="mono n">02</span><h3>{sets.moves[1].t}</h3><p>{sets.moves[1].d}</p></div>
+        </li>
+        <li class="move" data-reveal style="--d:240ms">
+          <svg viewBox="0 0 240 120" aria-hidden="true">
+            <circle cx="120" cy="60" r="48" class="s-ink" />
+            <circle cx="120" cy="60" r="14" class="s-ink" />
+            <path d="M78 36 A 50 50 0 0 1 150 18" class="s-goal" stroke-width="1.5" />
+            <path d="M150 18 l-9 -3 M150 18 l-5 8" class="s-goal" stroke-width="1.5" />
+            <path d="M162 84 A 50 50 0 0 1 90 102" class="s-ink" stroke-width="1.5" />
+            <path d="M90 102 l9 3 M90 102 l5 -8" class="s-ink" stroke-width="1.5" />
+          </svg>
+          <div><span class="mono n">03</span><h3>{sets.moves[2].t}</h3><p>{sets.moves[2].d}</p></div>
+        </li>
+      </ol>
     </div>
   </div>
 
