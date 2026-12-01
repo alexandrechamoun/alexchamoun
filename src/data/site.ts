@@ -38,6 +38,8 @@ export type Project = {
   year: string;
   lang: string;
   title: string;
+  short: string;
+  blurb: string;
   tag: string;
   result: string;
   built: string;
@@ -52,7 +54,9 @@ export const projects: Project[] = [
     id: 'vuln-agent',
     year: '2026',
     lang: 'React · Claude API',
-    title: 'Vulnerability finder',
+    title: 'AI Vulnerability Finder',
+    short: 'AI Vulnerability Finder · Air Canada',
+    blurb: 'Claude agent that ranks OT assets against known CVEs',
     tag: 'An AI agent that matches aircraft, cargo and building systems to known CVEs. Built for Air Canada’s OT security team.',
     result:
       'Across the first rollout of 119 assets, the agent matched each asset’s firmware to known CVEs, ranked them by CVSS severity, asset criticality and exposure, and wrote each finding up in plain language with remediation steps, ready for the report.',
@@ -73,6 +77,8 @@ export const projects: Project[] = [
     year: '2026 →',
     lang: 'TypeScript · Supabase',
     title: 'Tally',
+    short: 'Tally',
+    blurb: 'Time tracking and invoicing SaaS, in production',
     tag: 'Multi-tenant time tracking and invoicing for Canadian firms. In daily production.',
     result:
       '25+ people log their time in Tally every day. Each company’s data is isolated at the database level, billing runs on Stripe per seat, and a lapsed account turns read-only instead of losing its data.',
@@ -93,6 +99,8 @@ export const projects: Project[] = [
     year: '2025',
     lang: 'React · TypeScript',
     title: 'LockedIn AI',
+    short: 'LockedIn AI',
+    blurb: 'Fantasy football assistant built on league data',
     tag: 'A fantasy football assistant that reads your league and recommends a lineup.',
     result:
       'Shipped to production on a custom domain with auth, Postgres and Stripe subscriptions, and reached 100+ organic visitors without paid promotion.',
@@ -113,6 +121,8 @@ export const projects: Project[] = [
     year: '2026',
     lang: 'Python · scikit-learn',
     title: 'Fraud detection',
+    short: 'Fraud detection',
+    blurb: 'ML pipeline for imbalanced card transactions',
     tag: 'A machine-learning pipeline that finds fraudulent card transactions in a heavily imbalanced dataset.',
     result:
       'On 284,807 real transactions, where fraud is a tiny fraction of the rows, the Random Forest reached a 99.9% ROC-AUC.',
@@ -130,13 +140,6 @@ export const projects: Project[] = [
   },
 ];
 
-export const alsoBuilt = [
-  { name: 'Fantasy Points Predictor', note: 'XGBoost on nfl_data_py' },
-  { name: 'Cyrus', note: 'A voice assistant with its own GUI' },
-  { name: 'Grand-Lux', note: 'Website redesign, luxury fixtures' },
-  { name: 'SmartTravel', note: 'Java, COMP 249' },
-];
-
 export const about = {
   lede:
     'I am a software engineering co-op student at Concordia, a cybersecurity intern at Air Canada, and the founder of Tally. Before any of that, I was behind the decks.',
@@ -148,12 +151,12 @@ export const about = {
     { t: 'Founder', d: 'Tally: time tracking and invoicing, built, sold and supported by me.' },
     { t: 'Coordinator', d: 'Two years running translation pipelines at Centrik. Deadlines are a feature.', more: false },
     { t: 'DJ', d: 'Self-employed in Montréal from 2022 to 2025. Weddings, parties, live events.', more: true },
-    { t: 'Basketball', d: 'About ten years of league play, WILBA and WIOBL.', more: true },
+    { t: 'Basketball', d: 'Over ten years of basketball, playing for WILBA and WIOBL.', more: true },
   ],
   history: [
     { org: 'Air Canada', role: 'Cybersecurity Engineering / Analyst Intern', when: 'Aug 2026 – Dec 2026', note: 'OT and cloud security. Built the vulnerability finder.' },
-    { org: 'Concordia University', role: 'B.Eng. Software Engineering, Co-op', when: '2025 – 2029', note: 'Gina Cody School of Engineering and Computer Science.' },
     { org: 'Torchia Communications', role: 'Software Development Intern, Internal Tools', when: 'May 2025 – Aug 2025', note: 'Replaced third-party SaaS with an in-house time and project platform.' },
+    { org: 'Concordia University', role: 'B.Eng. Software Engineering, Co-op', when: '2025 – 2029', note: 'Gina Cody School of Engineering and Computer Science.' },
     { org: 'Centrik Translations', role: 'Project Coordinator', when: 'May 2023 – Apr 2025', note: 'End-to-end translation pipelines, on-time delivery.' },
     { org: 'John Abbott College', role: 'DEC, Social Science with Math', when: '2023 – 2025', note: 'Honour Roll.' },
     { org: 'Self-employed', role: 'DJ', when: '2022 – 2025', note: 'Live events across Montréal.' },
@@ -166,8 +169,7 @@ export const certs = {
     { date: '2026.11', name: 'Fortinet Certified Fundamentals, NSE 2', issuer: 'Fortinet', group: 'Security', status: 'passed' },
     { date: '2026.10', name: 'Fortinet Certified Fundamentals, NSE 1', issuer: 'Fortinet', group: 'Security', status: 'passed' },
     { date: '2026.05', name: 'AWS Cloud Practitioner Essentials', issuer: 'Amazon Web Services', group: 'Cloud', status: 'completed' },
-    { date: '2026', name: 'Lovable Platinum (L4)', issuer: 'Lovable', group: 'AI development', status: 'passed' },
-    { date: 'next', name: 'AWS Certified Cloud Practitioner (CLF-C02)', issuer: 'Amazon Web Services', group: 'Cloud', status: 'in progress' },
+    { date: 'next', name: 'AWS Certified Solutions Architect – Associate', issuer: 'Amazon Web Services', group: 'Cloud', status: 'in progress' },
   ],
 };
 
@@ -181,7 +183,7 @@ export const sets = {
   ],
   cards: [
     { t: 'DJing', d: 'Self-employed from 2022 to 2025, playing parties and live events across Montréal.' },
-    { t: 'Basketball', d: 'About ten years in the West Island Lakers (WILBA) and the West Island Outdoor Basketball League (WIOBL).' },
+    { t: 'Basketball', d: 'Over ten years of basketball, playing for the West Island Lakers (WILBA) and the West Island Outdoor Basketball League (WIOBL).' },
     { t: 'Building', d: 'Most of what is on this page started as a side project after class or after work.' },
   ],
 };

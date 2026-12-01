@@ -1,5 +1,5 @@
 ---
-import { projects, alsoBuilt, site } from '../data/site';
+import { projects, site } from '../data/site';
 import Diagram from './Diagram.astro';
 const emblems: Record<string, string> = {
   agent: '<circle cx="27" cy="27" r="24" /><circle cx="27" cy="27" r="14" /><path d="M27 3v10M27 41v10M3 27h10M41 27h10" /><circle cx="27" cy="27" r="3" class="dot" />',
@@ -17,12 +17,14 @@ const emblems: Record<string, string> = {
 
   <div class="work-top">
     <p class="lede" data-reveal>Four builds, the security one first. What each one does, how it was built, then why it exists.</p>
-    <div class="now" data-reveal data-gh={site.githubUser}>
-      <p class="now-head mono">Now pushing <span class="live" data-gh-status>live from GitHub</span></p>
-      <ul class="now-list" data-gh-list>
-        <li><span class="repo">…</span><span class="desc">Loading recent activity</span><span class="ago mono"></span></li>
+    <div class="now" data-reveal data-activity>
+      <p class="now-head mono">Side A · featured <span class="live" data-gh-status>four builds</span></p>
+      <ul class="now-list">
+        {projects.map((p) => (
+          <li><a class="repo" href={`#work-${p.id}`}>{p.short} ↓</a><span class="desc">{p.blurb}</span><span class="ago mono">{p.year}</span></li>
+        ))}
       </ul>
-      <p class="now-spark mono"><span class="spark" data-gh-spark aria-hidden="true"></span><span data-gh-count>Pushes to public repos, last 30 days</span></p>
+      <p class="now-spark mono"><span class="spark" data-gh-spark aria-hidden="true"></span><span data-gh-count>Pushes to repos, last 30 days</span></p>
     </div>
   </div>
 
@@ -53,12 +55,6 @@ const emblems: Record<string, string> = {
     </article>
   ))}
 
-  <div class="also" data-reveal>
-    <h4 class="mono">Also built</h4>
-    <ul>
-      {alsoBuilt.map((a) => <li><b>{a.name}</b><span>{a.note}</span></li>)}
-    </ul>
-  </div>
   <p class="everything"><a class="arrow-link mono" href={site.github} target="_blank" rel="noopener">Everything else is on GitHub</a></p>
 </section>
 
