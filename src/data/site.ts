@@ -33,9 +33,9 @@ export const photo = {
 export const chapters = [
   { id: 'start', label: 'Start', idx: '00' },
   { id: 'work', label: 'Work', idx: 'A1' },
-  { id: 'about', label: 'About', idx: 'A2' },
+  { id: 'experience', label: 'Experience', idx: 'A2' },
   { id: 'certs', label: 'Credentials', idx: 'B1' },
-  { id: 'sets', label: 'Between sets', idx: 'B2' },
+  { id: 'about', label: 'About', idx: 'B2' },
   { id: 'contact', label: 'Contact', idx: 'B3' },
 ];
 
@@ -164,7 +164,6 @@ export const about = {
     { t: 'Founder', d: 'Tally: time tracking and invoicing, built, sold and supported by me.' },
     { t: 'Coordinator', d: 'Two years running translation pipelines at Centrik. Deadlines are a feature.', more: false },
     { t: 'DJ', d: 'Self-employed in Montréal from 2022 to 2025. Weddings, parties, live events.', more: true },
-    { t: 'Basketball', d: 'Over ten years of basketball, playing for WILBA and WIOBL.', more: true },
   ],
   history: [
     { org: 'Air Canada', mono: 'AC', logo: '/img/logos/air-canada.png', role: 'Cybersecurity Engineering / Analyst Intern', when: 'Aug 2026 – Dec 2026', note: 'OT and cloud security. Built the vulnerability finder.' },
@@ -191,7 +190,6 @@ export const sets = {
     'Before the code there were the decks. A set is judged live: no undo, no second take, and the room tells you right away whether it worked. Still the most honest test I know.',
   cards: [
     { t: 'DJing', d: 'Self-employed from 2022 to 2025, playing parties and live events across Montréal.' },
-    { t: 'Basketball', d: 'Over ten years of basketball, playing for the West Island Lakers (WILBA) and the West Island Outdoor Basketball League (WIOBL).' },
     { t: 'Building', d: 'Most of what is on this page started as a side project after class or after work.' },
   ],
 };

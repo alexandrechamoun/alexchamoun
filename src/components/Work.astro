@@ -10,9 +10,9 @@ import Diagram from './Diagram.astro';
   </header>
 
   <div class="work-top">
-    <p class="lede" data-reveal>Four builds, the security one first. What each one does, how it was built, then why it exists.</p>
+    <p class="lede" data-reveal>Four builds. What each does, how it was built, then why it exists.</p>
     <div class="now" data-reveal>
-      <p class="now-head mono">Side A · featured <span class="live">four builds</span></p>
+      <p class="now-head mono">Featured</p>
       <ul class="now-list">
         {projects.map((p) => (
           <li><a class="repo" href={`#work-${p.id}`}>{p.short} ↓</a><span class="desc">{p.blurb}</span><span class="ago mono">{p.year}</span></li>
