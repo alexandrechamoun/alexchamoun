@@ -178,6 +178,7 @@ export const about = {
 export const certs = {
   intro: 'In security, trust is something you verify. These are the ones I have earned, newest first.',
   items: [
+    { date: '2026.12', name: 'Generative AI Essentials: Using LLMs to Work with Data', issuer: 'IBM SkillsBuild', group: 'AI', status: 'passed', href: 'https://www.credly.com/badges/5f66afba-07b7-4430-b6e9-2f93b1d39b91' },
     { date: '2026.11', name: 'Fortinet Certified Fundamentals, NSE 2', issuer: 'Fortinet', group: 'Security', status: 'passed' },
     { date: '2026.10', name: 'Fortinet Certified Fundamentals, NSE 1', issuer: 'Fortinet', group: 'Security', status: 'passed' },
     { date: '2026.05', name: 'AWS Cloud Practitioner Essentials', issuer: 'Amazon Web Services', group: 'Cloud', status: 'completed' },

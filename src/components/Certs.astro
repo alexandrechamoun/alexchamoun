@@ -22,7 +22,7 @@ const cls = (s: string) => (s === 'in progress' ? 'stamp pending' : s === 'compl
     {certs.items.map((c, i) => (
       <li class="row" data-reveal style={`--d:${i * 40}ms`}>
         <span class="date mono">{c.date}</span>
-        <span class="name">{c.name}</span>
+        <span class="name">{'href' in c && c.href ? <a class="u-link" href={c.href} target="_blank" rel="noopener">{c.name} <span class="verify mono">verify ↗</span></a> : c.name}</span>
         <span class="issuer muted">{c.issuer}</span>
         <span class="group mono">{c.group}</span>
         <span class={cls(c.status)}>{c.status}</span>
