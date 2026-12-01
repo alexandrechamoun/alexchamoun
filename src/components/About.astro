@@ -27,10 +27,10 @@ import { about } from '../data/site';
       {about.history.map((h) => (
         <li>
           <span class="org">{h.org}</span>
-          <span class="logo" aria-hidden="true">
-            {h.logo ? <img src={h.logo} alt="" width="48" height="48" loading="lazy" decoding="async" />
+          <span class="logo">
+            {h.logo ? <img src={h.logo} alt={`${h.org} logo`} width="48" height="48" loading="lazy" decoding="async" />
               : h.mono ? <b>{h.mono}</b>
-              : <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.2" /><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6" /><circle cx="12" cy="12" r="3.2" fill="var(--goal)" /><circle cx="12" cy="12" r=".9" fill="#fff" /></svg>}
+              : <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.2" /><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6" /><circle cx="12" cy="12" r="3.2" fill="var(--goal)" /><circle cx="12" cy="12" r=".9" fill="var(--ice)" /></svg>}
           </span>
           <span class="role">{h.role}<small>{h.note}</small></span>
           <span class="when mono">{h.when}</span>

@@ -1,13 +1,6 @@
 ---
 import { sets, photo } from '../data/site';
 const grooves = Array.from({ length: 30 }, (_, i) => 62 + i * 3.25);
-// Two waveforms for the beatmatch figure.
-const wave = (phase: number, amp: number) =>
-  Array.from({ length: 61 }, (_, i) => {
-    const x = 10 + i * 3.6;
-    const y = 60 + Math.sin(i / 2.4 + phase) * amp * (i % 8 === 0 ? 1.8 : 1);
-    return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
-  }).join(' ');
 ---
 <section id="sets" class="chapter" data-section data-label="Between sets">
   <span class="cp" data-checkpoint aria-hidden="true">B2</span>
@@ -32,42 +25,12 @@ const wave = (phase: number, amp: number) =>
 
     <div class="sets-side">
       <p class="lede" data-reveal style="--d:80ms">{sets.lede}</p>
-      <ol class="moves">
-        <li class="move" data-reveal style="--d:120ms">
-          <svg viewBox="0 0 240 120" aria-hidden="true">
-            <path d={wave(0, 14)} class="s-ink" stroke-width="1.2" />
-            <path d={wave(0.5, 14)} class="s-goal" stroke-width="1.2" opacity=".85" />
-            <path d="M10 108 H 226" class="s-ink" stroke-dasharray="2 4" />
-          </svg>
-          <div><span class="mono n">01</span><h3>{sets.moves[0].t}</h3><p>{sets.moves[0].d}</p></div>
-        </li>
-        <li class="move" data-reveal style="--d:180ms">
-          <svg viewBox="0 0 240 120" aria-hidden="true">
-            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect x={10 + i * 28} y={i < 4 ? 30 : 64} width="24" height="26" class={i === 4 ? 's-goal' : 's-ink'} fill="none" />)}
-            <path d="M122 20 V 100" class="s-goal" stroke-dasharray="3 3" />
-            <circle cx="122" cy="20" r="3.5" class="f-goal" />
-          </svg>
-          <div><span class="mono n">02</span><h3>{sets.moves[1].t}</h3><p>{sets.moves[1].d}</p></div>
-        </li>
-        <li class="move" data-reveal style="--d:240ms">
-          <svg viewBox="0 0 240 120" aria-hidden="true">
-            <circle cx="120" cy="60" r="48" class="s-ink" />
-            <circle cx="120" cy="60" r="14" class="s-ink" />
-            <path d="M78 36 A 50 50 0 0 1 150 18" class="s-goal" stroke-width="1.5" />
-            <path d="M150 18 l-9 -3 M150 18 l-5 8" class="s-goal" stroke-width="1.5" />
-            <path d="M162 84 A 50 50 0 0 1 90 102" class="s-ink" stroke-width="1.5" />
-            <path d="M90 102 l9 3 M90 102 l5 -8" class="s-ink" stroke-width="1.5" />
-          </svg>
-          <div><span class="mono n">03</span><h3>{sets.moves[2].t}</h3><p>{sets.moves[2].d}</p></div>
-        </li>
-      </ol>
+      <ul class="sets-list">
+        {sets.cards.map((c, i) => (
+          <li data-reveal style={`--d:${120 + i * 60}ms`}><h3>{c.t}</h3><p>{c.d}</p></li>
+        ))}
+      </ul>
     </div>
-  </div>
-
-  <div class="cards">
-    {sets.cards.map((c, i) => (
-      <article data-reveal style={`--d:${i * 60}ms`}><h3>{c.t}</h3><p>{c.d}</p></article>
-    ))}
   </div>
 
   <div class="deck" data-reveal>
