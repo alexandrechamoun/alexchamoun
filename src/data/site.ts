@@ -54,6 +54,7 @@ export type Project = {
   links: { label: string; href: string }[];
   diagram: 'agent' | 'tally' | 'lockedin' | 'fraud';
   shot?: { name: string; w: number; h: number; alt: string };
+  logo?: string;
 };
 
 export const projects: Project[] = [
@@ -78,6 +79,7 @@ export const projects: Project[] = [
     ],
     links: [],
     diagram: 'agent',
+    logo: '/img/logos/air-canada.png',
   },
   {
     id: 'tally',
@@ -100,6 +102,7 @@ export const projects: Project[] = [
     ],
     links: [{ label: 'tallycanada.ca', href: 'https://tallycanada.ca' }],
     diagram: 'tally',
+    logo: '/img/logos/tally.png',
     shot: { name: 'tally', w: 1566, h: 625, alt: 'The Tally homepage: a timesheet with a day of entries across four client projects, totalling six hours.' },
   },
   {
@@ -123,6 +126,7 @@ export const projects: Project[] = [
     ],
     links: [{ label: 'lockedinsports.dev', href: 'https://lockedinsports.dev' }],
     diagram: 'lockedin',
+    logo: '/img/logos/lockedin.png',
     shot: { name: 'lockedin', w: 1576, h: 804, alt: 'LockedIn AI tools page, showing Draft Guru with league size, draft position, scoring and roster format inputs.' },
   },
   {
