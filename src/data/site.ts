@@ -67,15 +67,15 @@ export const projects: Project[] = [
     blurb: 'Claude agent that ranks OT assets against known CVEs',
     tag: 'An AI agent that matches aircraft, cargo and building systems to known CVEs. Built for Air Canada’s OT security team.',
     result:
-      'Across the first rollout of +700 assets, the agent matched each asset’s firmware to known CVEs, ranked them by CVSS severity, asset criticality and exposure, and wrote each finding up in plain language with remediation steps, ready for the report.',
+      'Across the first rollout of +700 assets, the agent matched each asset’s firmware to known CVEs, ranked them by CVSS severity, asset criticality and exposure, and wrote each finding up in plain language with remediation steps, ready for the report. Checked side by side against a standard AI search, it matched every confirmed finding and surfaced 2–3× more confirmed vulnerabilities.',
     built:
       'React (JSX) on the Claude API with tool calling. The agent decides which source to query: the Nozomi Networks asset inventory, cloud findings, or the NVD/CVE database.',
     why:
-      'OT findings are only useful if someone can act on them. Results are checked against manual analyst reviews, tracking precision and false-positive rate to tune the prompts and the matching logic.',
+      'OT findings are only useful if someone can act on them. The agent only confirms a CVE when the evidence supports it, and marks the rest as needing review instead of guessing. Measured against a standard AI search, it caught everything that search confirmed, and more.',
     stats: [
       { n: '+700', l: 'assets in first rollout' },
+      { n: '2–3×', l: 'more confirmed CVEs' },
       { n: '3', l: 'data sources as tools' },
-      { n: 'CVSS', l: '× criticality × exposure' },
     ],
     links: [],
     diagram: 'agent',
