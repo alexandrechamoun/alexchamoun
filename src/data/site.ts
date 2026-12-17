@@ -138,14 +138,14 @@ export const projects: Project[] = [
     blurb: 'ML pipeline for imbalanced card transactions',
     tag: 'A machine-learning pipeline that finds fraudulent card transactions in a heavily imbalanced dataset.',
     result:
-      'On 284,807 real transactions, where fraud is a tiny fraction of the rows, the Random Forest reached a 99.9% ROC-AUC.',
+      'On 284,807 real transactions, where fraud is a tiny fraction of the rows, the Random Forest caught 82% of fraud with 82% precision.',
     built:
       'pandas and scikit-learn. SMOTE oversampling to rebalance the training set, a Random Forest classifier, and evaluation on held-out data.',
     why:
       'With imbalanced data, a model can score high accuracy by never predicting fraud at all. The project is about measuring the right thing.',
     stats: [
       { n: '284,807', l: 'transactions' },
-      { n: '99.9%', l: 'ROC-AUC' },
+      { n: '82%', l: 'precision and recall' },
       { n: 'SMOTE', l: 'class rebalancing' },
     ],
     links: [{ label: 'Code on GitHub', href: 'https://github.com/alexandrechamoun/fraud-detection' }],

@@ -92,7 +92,7 @@ const { kind } = Astro.props as { kind: 'agent' | 'tally' | 'lockedin' | 'fraud'
   </svg>
 )}
 {kind === 'fraud' && (
-  <svg class="diagram" viewBox="0 0 480 320" role="img" aria-label="A heavily imbalanced dataset is rebalanced with SMOTE, then a Random Forest reaches a ROC-AUC of 0.999.">
+  <svg class="diagram" viewBox="0 0 480 320" role="img" aria-label="A heavily imbalanced dataset is rebalanced with SMOTE, then a Random Forest reaches a ROC-AUC of 0.97.">
     <text x="24" y="40" class="t-ink">BEFORE</text>
     <rect x="24" y="52" width="150" height="18" fill="var(--ink-2)" opacity=".45" /><text x="24" y="84">legit</text>
     <rect x="24" y="94" width="2" height="18" class="f-goal" /><text x="24" y="126" class="t-goal">fraud</text>
@@ -106,7 +106,7 @@ const { kind } = Astro.props as { kind: 'agent' | 'tally' | 'lockedin' | 'fraud'
     <path d="M238 258 C 240 70, 250 44, 456 40" class="s-goal" stroke-width="2" />
     <text x="248" y="248">FPR →</text>
     <text x="244" y="58">TPR</text>
-    <text x="446" y="236" text-anchor="end" class="t-goal">AUC 0.999</text>
+    <text x="446" y="236" text-anchor="end" class="t-goal">AUC 0.97</text>
     <line x1="24" y1="286" x2="456" y2="286" class="s-rule" />
     <text x="24" y="304">RANDOM FOREST · HELD-OUT EVALUATION</text>
     <text x="456" y="304" text-anchor="end" class="t-goal">284,807 ROWS</text>
