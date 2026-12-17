@@ -1,4 +1,4 @@
-# alexandrechamoun.netlify.app
+# alexchamoun.netlify.app
 
 My portfolio. Astro, one WebGL shader, self-hosted type, a strict Content-Security-Policy, no tracking.
 

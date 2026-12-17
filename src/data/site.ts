@@ -4,7 +4,7 @@ export const site = {
   name: 'Alexandre Chamoun',
   first: 'Alexandre',
   last: 'Chamoun',
-  url: 'https://alexandrechamoun.netlify.app',
+  url: 'https://alexchamoun.netlify.app',
   title: 'Alexandre Chamoun: software, then I try to break it',
   description:
     'Software engineering co-op student at Concordia and cybersecurity intern at Air Canada. I build products, then I try to break them.',
